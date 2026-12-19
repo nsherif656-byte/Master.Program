@@ -7,7 +7,7 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <style>
     * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
-    body, html { margin: 0; padding: 0; height: 100%; }
+    body, html { margin: 0; padding: 0; min-height: 100%; background-color: #f4f6f9; }
 
     .lang-btn {
       position: fixed;
@@ -41,45 +41,63 @@
     }
 
     .login-box {
-      background: rgba(255, 255, 255, 0.9);
-      padding: 25px;
-      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 12px;
       text-align: center;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      width: 380px;
+      max-width: 92%;
     }
 
-    .login-box label {
+    .login-box .login-title {
       display: block;
+      width: 100%;
       background: #ffa500;
       color: #000;
-      padding: 10px 20px;
+      padding: 12px;
       border-radius: 6px;
       font-weight: bold;
-      margin-bottom: 12px;
+      margin-bottom: 18px;
       font-size: 18px;
+      text-align: center;
+    }
+
+    .login-form {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
     }
 
     .login-box input {
-      padding: 10px;
-      width: 220px;
+      padding: 10px 12px;
+      flex: 1;
       font-size: 15px;
+      border: 1px solid #999;
+      border-radius: 4px;
     }
 
     .login-box button {
-      padding: 10px 18px;
+      padding: 10px 20px;
       font-size: 15px;
       cursor: pointer;
       font-weight: bold;
+      background: #222;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
     }
+    .login-box button:hover { background: #444; }
 
     .panel {
-      width: 720px;
+      width: 780px;
       max-width: 96%;
-      margin: 0 auto;
-      background: rgba(255, 255, 255, 0.92);
-      padding: 15px 20px;
-      border-radius: 8px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+      margin: 40px auto 20px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.25);
     }
 
     ul {
@@ -91,66 +109,72 @@
 
     ul li {
       display: inline-block;
-      min-width: 130px;
-      padding: 10px;
-      margin: 3px;
-      background: black;
-      color: white;
+      min-width: 140px;
+      padding: 10px 12px;
+      margin: 4px;
+      background: #111;
+      color: #fff;
       cursor: pointer;
-      border-radius: 4px;
+      border-radius: 5px;
       font-size: 14px;
+      transition: 0.2s;
     }
 
     ul li:hover, ul li.active, .ul2 li.active2 {
       background: greenyellow;
-      color: black;
+      color: #000;
       font-weight: bold;
     }
 
     .row {
-      padding: 5px 0;
+      padding: 6px 0;
       margin: 0;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
-    label {
-      width: 22%;
+    .field-label {
+      width: 28%;
+      min-width: 140px;
       display: inline-block;
       padding: 6px;
-      text-align: center;
       color: #000;
       font-weight: bold;
-      font-size: 13px;
+      font-size: 14px;
     }
 
-    label.X2 { width: 45%; text-align: start; }
+    .field-label.X2 { width: 48%; }
 
     input[type="number"] {
-      padding: 8px;
-      width: 20%;
+      padding: 8px 10px;
+      width: 22%;
       min-width: 110px;
       border: 1px solid #999;
       border-radius: 4px;
+      font-size: 14px;
     }
 
     button.add-btn {
-      padding: 6px 12px;
+      padding: 6px 14px;
       cursor: pointer;
       font-weight: bold;
+      background: #ffa500;
+      border: none;
+      border-radius: 4px;
     }
 
-    h3 { margin: 12px 0 6px; color: #111; }
+    h3 { margin: 15px 0 8px; color: #111; }
+    h4 { margin: 10px 0 4px; color: #333; }
 
     .badge {
-      padding: 14px 20px;
-      border-radius: 50%;
+      padding: 10px 18px;
+      border-radius: 25px;
       color: #000;
       font-weight: bold;
       display: inline-block;
-      min-width: 70px;
+      min-width: 80px;
       text-align: center;
     }
     .yellow { background-color: yellow; border: 1px solid #cc0; }
@@ -160,27 +184,29 @@
 
     textarea {
       width: 100%;
-      margin-top: 10px;
+      margin-top: 12px;
       padding: 10px;
       font-size: 14px;
+      border-radius: 5px;
+      border: 1px solid #999;
     }
 
     .hidden { display: none !important; }
-    .error { color: red; font-weight: bold; margin-top: 8px; }
+    .error { color: red; font-weight: bold; margin-top: 10px; font-size: 14px; }
   </style>
 </head>
 <body>
 
-  <button class="lang-btn" id="langBtn" onclick="toggleLang()">English</button>
+  <button type="button" class="lang-btn" id="langBtn" onclick="toggleLang()">English</button>
 
   <!-- شاشة الدخول -->
   <div id="loginScreen" class="container login">
     <div class="login-box">
-      <label id="lblPassword">كلمة المرور</label>
-      <div>
+      <div class="login-title" id="lblPassword">كلمة المرور</div>
+      <form class="login-form" onsubmit="event.preventDefault(); logIn();">
         <input type="password" id="passwordInput" placeholder="كلمة المرور" />
-        <button id="btnLogin" onclick="logIn()">دخول</button>
-      </div>
+        <button type="submit" id="btnLogin">دخول</button>
+      </form>
       <div id="loginError" class="error"></div>
     </div>
   </div>
@@ -205,23 +231,23 @@
       <!-- الخطوة 1 -->
       <div id="step1">
         <div class="row">
-          <label id="l_shares">عدد الأسهم المتداولة</label>
+          <span class="field-label" id="l_shares">عدد الأسهم المتداولة</span>
           <input type="number" step="0.01" id="AshomNum" oninput="calc()" />
         </div>
         <div class="row">
-          <label id="l_price">السعر السوقي للسهم</label>
+          <span class="field-label" id="l_price">السعر السوقي للسهم</span>
           <input type="number" step="0.01" id="AshumPrice" oninput="calc()" />
         </div>
         <div class="row">
-          <label id="l_book">القيمة الدفترية</label>
+          <span class="field-label" id="l_book">القيمة الدفترية</span>
           <input type="number" step="0.01" id="QD" oninput="calc()" />
         </div>
         <div class="row">
-          <label id="l_rateFirm">م.م.ع الأصول للمنشأة</label>
+          <span class="field-label" id="l_rateFirm">م.م.ع الأصول للمنشأة</span>
           <input type="number" step="0.01" max="1" id="RateOsolMonnsha2a" oninput="calc()" />
         </div>
         <div class="row">
-          <label id="l_rateInd">م.م.ع الأصول للصناعة</label>
+          <span class="field-label" id="l_rateInd">م.م.ع الأصول للصناعة</span>
           <input type="number" step="0.01" max="1" id="RateOsolSena3ya" oninput="calc()" />
         </div>
         <h3 id="h_otherRes">موارد استراتيجية أخرى يجب إضافتها</h3>
@@ -232,7 +258,7 @@
           <input type="number" step="0.01" id="m3" placeholder="أخرى" oninput="calc()" />
         </div>
         <div class="row">
-          <label id="l_totalAssets">إجمالي أصول المنشأة</label>
+          <span class="field-label" id="l_totalAssets">إجمالي أصول المنشأة</span>
           <input type="number" step="0.01" id="OsolTotal" oninput="calc()" />
         </div>
       </div>
@@ -247,7 +273,7 @@
         <div id="step2_2" class="hidden">
           <h3 id="h_innov">قياس الإبتكارية</h3>
           <div id="ebtqarsContainer" class="row"></div>
-          <button class="add-btn" onclick="addEbtqar()">+</button>
+          <button type="button" class="add-btn" onclick="addEbtqar()">+</button>
         </div>
 
         <div id="step2_3" class="hidden">
@@ -258,8 +284,8 @@
         <div id="step2_4" class="hidden">
           <h3 id="h_timing">توقيت القرارات الإستراتيجية</h3>
           <div class="row">
-            <label id="l_onTime">ق الوقت المناسب</label>
-            <label id="l_totalDec">ج القرارات الإستراتيجية</label>
+            <span class="field-label" id="l_onTime">ق الوقت المناسب</span>
+            <span class="field-label" id="l_totalDec">ج القرارات الإستراتيجية</span>
           </div>
           <div class="row">
             <input type="number" step="0.01" id="StrategeCount" oninput="calc()" />
@@ -268,8 +294,8 @@
           <hr />
           <h3 id="h_unified" style="text-align:center">مقياس موحد للكفاءات الإدارية</h3>
           <div class="row">
-            <label id="l_attr">الخاصية</label>
-            <label id="l_weight">الوزن النسبي</label>
+            <span class="field-label" id="l_attr">الخاصية</span>
+            <span class="field-label" id="l_weight">الوزن النسبي</span>
           </div>
           <div id="kafaaContainer"></div>
         </div>
@@ -279,19 +305,19 @@
       <div id="step3" class="hidden">
         <h3 id="h_flex">شاشة قياس المرونة الاستراتيجية</h3>
         <div class="row">
-          <label class="X2" id="l_flexCol">المرونة الإستراتيجية</label>
-          <label id="l_rateCol">معدل</label>
+          <span class="field-label X2" id="l_flexCol">المرونة الإستراتيجية</span>
+          <span class="field-label" id="l_rateCol">معدل</span>
         </div>
         <div class="row">
-          <label class="X2" id="l_mutual">التأثير المتبادل للموارد والكفاءات</label>
+          <span class="field-label X2" id="l_mutual">التأثير المتبادل للموارد والكفاءات</span>
           <input type="number" step="0.01" id="Final1" value="0.15" oninput="calc()" />
         </div>
         <div class="row">
-          <label class="X2" id="l_resEff">تأثير الموارد الإستراتيجية في المرونة</label>
+          <span class="field-label X2" id="l_resEff">تأثير الموارد الإستراتيجية في المرونة</span>
           <input type="number" step="0.01" id="Final2" value="0.45" oninput="calc()" />
         </div>
         <div class="row">
-          <label class="X2" id="l_compEff">تأثير الكفاءات الإدارية في المرونة</label>
+          <span class="field-label X2" id="l_compEff">تأثير الكفاءات الإدارية في المرونة</span>
           <input type="number" step="0.01" id="Final3" value="0.4" oninput="calc()" />
         </div>
       </div>
@@ -300,19 +326,19 @@
       <div id="step4" class="hidden">
         <h3 id="h_results">شاشة النتائج</h3>
         <div id="resultsContainer"></div>
-        <textarea id="resultText" rows="6"></textarea>
+        <textarea id="resultText" rows="5"></textarea>
       </div>
     </div>
   </div>
 
 <script>
-  let lang = 'ar';
-  let currentStep = 1;
-  let currentStep2 = 1;
+  var lang = 'ar';
+  var currentStep = 1;
+  var currentStep2 = 1;
 
-  const t = {
+  var t = {
     ar: {
-      switchBtn: 'English', password: 'كلمة المرور', login: 'دخول', wrongPass: 'كلمة المرور خاطئة',
+      switchBtn: 'English', password: 'كلمة المرور', login: 'دخول', wrongPass: 'كلمة المرور خاطئة (اكتب: sherif)',
       nav1: 'الموارد الإستراتيجية', nav2: 'الكفاءات الإدارية', nav3: 'المرونة الإستراتيجية', nav4: 'النتائج والتوصيات',
       sub1: 'قياس الخبرة', sub2: 'قياس الإبتكارية', sub3: 'قياس الفعالية', sub4: 'توقيت القرار',
       shares: 'عدد الأسهم المتداولة', price: 'السعر السوقي للسهم', book: 'القيمة الدفترية',
@@ -333,7 +359,7 @@
       weak: 'ضعيف', normal: 'متوسط', strong: 'قوي', danger: 'خطر'
     },
     en: {
-      switchBtn: 'العربية', password: 'Password', login: 'Login', wrongPass: 'Wrong password',
+      switchBtn: 'العربية', password: 'Password', login: 'Login', wrongPass: 'Wrong password (type: sherif)',
       nav1: 'Strategic Resources', nav2: 'Managerial Competencies', nav3: 'Strategic Flexibility', nav4: 'Results & Recommendations',
       sub1: 'Experience', sub2: 'Innovation', sub3: 'Effectiveness', sub4: 'Decision Timing',
       shares: 'Outstanding Shares', price: 'Market Share Price', book: 'Book Value',
@@ -355,7 +381,7 @@
     }
   };
 
-  const state = {
+  var state = {
     Amleen: [
       { ar: 'الإدارة العليا', en: 'Top Management', items: [{ num: '', years: '' }] },
       { ar: 'الإدارة الوسطي', en: 'Middle Management', items: [{ num: '', years: '' }] },
@@ -383,15 +409,15 @@
   };
 
   function setBg(elId, fileName) {
-    const el = document.getElementById(elId);
-    const img = new Image();
-    img.onload = () => el.style.backgroundImage = `url('assets/${fileName}')`;
-    img.onerror = () => el.style.backgroundImage = `url('${fileName}')`;
-    img.src = `assets/${fileName}`;
+    var el = document.getElementById(elId);
+    var img = new Image();
+    img.onload = function() { el.style.backgroundImage = "url('assets/" + fileName + "')"; };
+    img.onerror = function() { el.style.backgroundImage = "url('" + fileName + "')"; };
+    img.src = "assets/" + fileName;
   }
 
   function logIn() {
-    const pass = document.getElementById('passwordInput').value;
+    var pass = document.getElementById('passwordInput').value.trim();
     if (pass === 'sherif') {
       document.getElementById('loginScreen').classList.add('hidden');
       document.getElementById('appScreen').classList.remove('hidden');
@@ -404,7 +430,7 @@
 
   function setStep(s) {
     currentStep = s;
-    for (let i = 1; i <= 4; i++) {
+    for (var i = 1; i <= 4; i++) {
       document.getElementById('step' + i).classList.toggle('hidden', i !== s);
       document.getElementById('nav' + i).classList.toggle('active', i === s);
     }
@@ -415,58 +441,57 @@
 
   function setStep2(s2) {
     currentStep2 = s2;
-    for (let i = 1; i <= 4; i++) {
+    for (var i = 1; i <= 4; i++) {
       document.getElementById('step2_' + i).classList.toggle('hidden', i !== s2);
       document.getElementById('sub' + i).classList.toggle('active2', i === s2);
     }
   }
 
   function renderDynamic() {
-    const d = t[lang];
-    const amDiv = document.getElementById('amleenContainer');
+    var d = t[lang];
+    var amDiv = document.getElementById('amleenContainer');
     amDiv.innerHTML = '';
-    state.Amleen.forEach((grp, ii) => {
-      const lbl = document.createElement('h4');
+    state.Amleen.forEach(function(grp, ii) {
+      var lbl = document.createElement('h4');
       lbl.textContent = grp[lang];
       amDiv.appendChild(lbl);
-      grp.items.forEach((it, i) => {
-        const row = document.createElement('div');
+      grp.items.forEach(function(it, i) {
+        var row = document.createElement('div');
         row.className = 'row';
-        row.innerHTML = `
-          <input type="number" step="0.01" placeholder="${d.empCount}" value="${it.num}" oninput="state.Amleen[${ii}].items[${i}].num=this.value; calc()" />
-          <input type="number" step="0.01" placeholder="${d.yearsCount}" value="${it.years}" oninput="state.Amleen[${ii}].items[${i}].years=this.value; calc()" />
-          ${i === grp.items.length - 1 ? `<button class="add-btn" onclick="state.Amleen[${ii}].items.push({num:'',years:''}); renderDynamic()">+</button>` : ''}
-        `;
+        row.innerHTML =
+          '<input type="number" step="0.01" placeholder="' + d.empCount + '" value="' + it.num + '" oninput="state.Amleen[' + ii + '].items[' + i + '].num=this.value; calc()" />' +
+          '<input type="number" step="0.01" placeholder="' + d.yearsCount + '" value="' + it.years + '" oninput="state.Amleen[' + ii + '].items[' + i + '].years=this.value; calc()" />' +
+          (i === grp.items.length - 1 ? '<button type="button" class="add-btn" onclick="state.Amleen[' + ii + '].items.push({num:\'\',years:\'\'}); renderDynamic()">+</button>' : '');
         amDiv.appendChild(row);
       });
     });
 
-    const ebDiv = document.getElementById('ebtqarsContainer');
+    var ebDiv = document.getElementById('ebtqarsContainer');
     ebDiv.innerHTML = '';
-    state.Ebtqars.forEach((eb, i) => {
-      ebDiv.innerHTML += `<input type="number" step="0.01" placeholder="${eb[lang]}" value="${eb.value}" oninput="state.Ebtqars[${i}].value=this.value; calc()" />`;
+    state.Ebtqars.forEach(function(eb, i) {
+      ebDiv.innerHTML += '<input type="number" step="0.01" placeholder="' + eb[lang] + '" value="' + eb.value + '" oninput="state.Ebtqars[' + i + '].value=this.value; calc()" />';
     });
 
-    const enDiv = document.getElementById('engazContainer');
+    var enDiv = document.getElementById('engazContainer');
     enDiv.innerHTML = '';
-    state.Engaz.forEach((en, i) => {
-      enDiv.innerHTML += `
-        <h4 style="margin:6px 0">${en[lang]}</h4>
-        <div class="row">
-          <input type="number" step="0.01" placeholder="${d.actual}" value="${en.actual}" oninput="state.Engaz[${i}].actual=this.value; calc()" />
-          <input type="number" step="0.01" placeholder="${d.target}" value="${en.target}" oninput="state.Engaz[${i}].target=this.value; calc()" />
-          <input type="number" step="0.01" placeholder="${d.weight}" value="${en.weight}" oninput="state.Engaz[${i}].weight=this.value; calc()" />
-        </div>`;
+    state.Engaz.forEach(function(en, i) {
+      enDiv.innerHTML +=
+        '<h4 style="margin:8px 0">' + en[lang] + '</h4>' +
+        '<div class="row">' +
+          '<input type="number" step="0.01" placeholder="' + d.actual + '" value="' + en.actual + '" oninput="state.Engaz[' + i + '].actual=this.value; calc()" />' +
+          '<input type="number" step="0.01" placeholder="' + d.target + '" value="' + en.target + '" oninput="state.Engaz[' + i + '].target=this.value; calc()" />' +
+          '<input type="number" step="0.01" placeholder="' + d.weight + '" value="' + en.weight + '" oninput="state.Engaz[' + i + '].weight=this.value; calc()" />' +
+        '</div>';
     });
 
-    const kfDiv = document.getElementById('kafaaContainer');
+    var kfDiv = document.getElementById('kafaaContainer');
     kfDiv.innerHTML = '';
-    state.Kafaa.forEach((kf, i) => {
-      kfDiv.innerHTML += `
-        <div class="row">
-          <label>${kf[lang]}</label>
-          <input type="number" step="0.01" placeholder="${d.weight}" value="${kf.rate}" oninput="state.Kafaa[${i}].rate=this.value; calc()" />
-        </div>`;
+    state.Kafaa.forEach(function(kf, i) {
+      kfDiv.innerHTML +=
+        '<div class="row">' +
+          '<span class="field-label">' + kf[lang] + '</span>' +
+          '<input type="number" step="0.01" placeholder="' + d.weight + '" value="' + kf.rate + '" oninput="state.Kafaa[' + i + '].rate=this.value; calc()" />' +
+        '</div>';
     });
   }
 
@@ -478,25 +503,27 @@
   function num(id) { return parseFloat(document.getElementById(id).value) || 0; }
 
   function calc() {
-    const qs = num('AshumPrice') * num('AshomNum');
-    const dv = qs - num('QD');
-    const tt = num('RateOsolMonnsha2a') - num('RateOsolSena3ya');
-    const withOut = parseFloat((tt * dv).toFixed(2));
-    const safi = dv - withOut;
-    const mowared = num('m0') + num('m1') + num('m2') + num('m3');
-    const egmali = safi + mowared;
-    const osolTotal = num('OsolTotal');
-    const egmaliRange = osolTotal ? parseFloat((egmali / osolTotal).toFixed(3)) : 0;
+    var qs = num('AshumPrice') * num('AshomNum');
+    var dv = qs - num('QD');
+    var tt = num('RateOsolMonnsha2a') - num('RateOsolSena3ya');
+    var withOut = parseFloat((tt * dv).toFixed(2));
+    var safi = dv - withOut;
+    var mowared = num('m0') + num('m1') + num('m2') + num('m3');
+    var egmali = safi + mowared;
+    var osolTotal = num('OsolTotal');
+    var egmaliRange = osolTotal ? parseFloat((egmali / osolTotal).toFixed(3)) : 0;
 
-    let totalExp = 0, countExp = 0;
-    state.Amleen.forEach(g => g.items.forEach(it => {
-      const n = parseFloat(it.num) || 0;
-      const y = parseFloat(it.years) || 0;
-      totalExp += n * y;
-      countExp += n;
-    }));
-    const range = countExp ? totalExp / countExp : 0;
-    let daragaKhebra = 0;
+    var totalExp = 0, countExp = 0;
+    state.Amleen.forEach(function(g) {
+      g.items.forEach(function(it) {
+        var n = parseFloat(it.num) || 0;
+        var y = parseFloat(it.years) || 0;
+        totalExp += n * y;
+        countExp += n;
+      });
+    });
+    var range = countExp ? totalExp / countExp : 0;
+    var daragaKhebra = 0;
     if (range > 0) {
       if (range <= 2) daragaKhebra = 0.2;
       else if (range <= 6) daragaKhebra = 0.4;
@@ -505,12 +532,12 @@
       else daragaKhebra = 1;
     }
 
-    const sTotal = num('StrategeTotal');
-    const strategeSpeed = sTotal ? parseFloat((num('StrategeCount') / sTotal).toFixed(3)) : 0;
+    var sTotal = num('StrategeTotal');
+    var strategeSpeed = sTotal ? parseFloat((num('StrategeCount') / sTotal).toFixed(3)) : 0;
 
-    let ebTotal = 0;
-    state.Ebtqars.forEach(e => ebTotal += parseFloat(e.value) || 0);
-    let ebRate = 0;
+    var ebTotal = 0;
+    state.Ebtqars.forEach(function(e) { ebTotal += parseFloat(e.value) || 0; });
+    var ebRate = 0;
     if (ebTotal > 0) {
       if (ebTotal <= 2) ebRate = 0.2;
       else if (ebTotal <= 6) ebRate = 0.4;
@@ -519,15 +546,15 @@
       else ebRate = 1;
     }
 
-    let engTotal = 0;
-    state.Engaz.forEach(e => {
-      const a = parseFloat(e.actual) || 0;
-      const tg = parseFloat(e.target) || 0;
-      const w = parseFloat(e.weight) || 0;
-      const ratio = tg ? a / tg : 0;
+    var engTotal = 0;
+    state.Engaz.forEach(function(e) {
+      var a = parseFloat(e.actual) || 0;
+      var tg = parseFloat(e.target) || 0;
+      var w = parseFloat(e.weight) || 0;
+      var ratio = tg ? a / tg : 0;
       engTotal += ratio * w;
     });
-    const engaxRate = parseFloat(engTotal.toFixed(3));
+    var engaxRate = parseFloat(engTotal.toFixed(3));
 
     state.results.EgmaliRange = egmaliRange;
     state.results.DaragaKhebra = daragaKhebra;
@@ -535,12 +562,12 @@
     state.results.EngaxRate = engaxRate;
     state.results.StrategeSpeed = strategeSpeed;
 
-    let kTotal = 0;
-    state.Kafaa.forEach(k => kTotal += (parseFloat(state.results[k.key]) || 0) * (parseFloat(k.rate) || 0));
-    const kafaaRate = parseFloat(kTotal.toFixed(2));
+    var kTotal = 0;
+    state.Kafaa.forEach(function(k) { kTotal += (parseFloat(state.results[k.key]) || 0) * (parseFloat(k.rate) || 0); });
+    var kafaaRate = parseFloat(kTotal.toFixed(2));
     state.results.KafaaRate = kafaaRate;
 
-    const finalVal = parseFloat((num('Final1') + (egmaliRange * num('Final2')) + (kafaaRate * num('Final3'))).toFixed(3));
+    var finalVal = parseFloat((num('Final1') + (egmaliRange * num('Final2')) + (kafaaRate * num('Final3'))).toFixed(3));
     state.results.Final = finalVal;
 
     document.getElementById('resultText').value = egmaliRange <= 0.3 ? t[lang].weak : (egmaliRange <= 0.5 ? t[lang].normal : t[lang].strong);
@@ -548,34 +575,33 @@
   }
 
   function badge(val, isFinal) {
-    const d = t[lang];
+    var d = t[lang];
     if (!val || val <= 0) return '';
     if (isFinal) {
-      if (val <= 0.3) return `<span class="badge yellow">${d.weak}</span>`;
-      if (val <= 0.6) return `<span class="badge chartreuse">${d.normal}</span>`;
-      if (val <= 0.95) return `<span class="badge green">${d.strong}</span>`;
-      return `<span class="badge red">${d.danger}</span>`;
+      if (val <= 0.3) return '<span class="badge yellow">' + d.weak + '</span>';
+      if (val <= 0.6) return '<span class="badge chartreuse">' + d.normal + '</span>';
+      if (val <= 0.95) return '<span class="badge green">' + d.strong + '</span>';
+      return '<span class="badge red">' + d.danger + '</span>';
     }
-    if (val <= 0.3) return `<span class="badge yellow">${d.weak}</span>`;
-    if (val <= 0.7) return `<span class="badge chartreuse">${d.normal}</span>`;
-    return `<span class="badge green">${d.strong}</span>`;
+    if (val <= 0.3) return '<span class="badge yellow">' + d.weak + '</span>';
+    if (val <= 0.7) return '<span class="badge chartreuse">' + d.normal + '</span>';
+    return '<span class="badge green">' + d.strong + '</span>';
   }
 
   function renderResults() {
-    const d = t[lang], r = state.results;
-    document.getElementById('resultsContainer').innerHTML = `
-      <div class="row"><label class="X2">${d.r_res}</label><label>${r.EgmaliRange}</label>${badge(r.EgmaliRange)}</div>
-      <div class="row"><label class="X2">${d.r_exp}</label><label>${r.DaragaKhebra}</label>${badge(r.DaragaKhebra)}</div>
-      <div class="row"><label class="X2">${d.r_innov}</label><label>${r.EbtqarsRate}</label>${badge(r.EbtqarsRate)}</div>
-      <div class="row"><label class="X2">${d.r_eff}</label><label>${r.EngaxRate}</label>${badge(r.EngaxRate)}</div>
-      <div class="row"><label class="X2">${d.r_timing}</label><label>${r.StrategeSpeed}</label>${badge(r.StrategeSpeed)}</div>
-      <div class="row"><label class="X2">${d.r_comp}</label><label>${r.KafaaRate}</label>${badge(r.KafaaRate)}</div>
-      <div class="row"><label class="X2">${d.r_flex}</label><label>${r.Final}</label>${badge(r.Final, true)}</div>
-    `;
+    var d = t[lang], r = state.results;
+    document.getElementById('resultsContainer').innerHTML =
+      '<div class="row"><span class="field-label X2">' + d.r_res + '</span><span class="field-label">' + r.EgmaliRange + '</span>' + badge(r.EgmaliRange) + '</div>' +
+      '<div class="row"><span class="field-label X2">' + d.r_exp + '</span><span class="field-label">' + r.DaragaKhebra + '</span>' + badge(r.DaragaKhebra) + '</div>' +
+      '<div class="row"><span class="field-label X2">' + d.r_innov + '</span><span class="field-label">' + r.EbtqarsRate + '</span>' + badge(r.EbtqarsRate) + '</div>' +
+      '<div class="row"><span class="field-label X2">' + d.r_eff + '</span><span class="field-label">' + r.EngaxRate + '</span>' + badge(r.EngaxRate) + '</div>' +
+      '<div class="row"><span class="field-label X2">' + d.r_timing + '</span><span class="field-label">' + r.StrategeSpeed + '</span>' + badge(r.StrategeSpeed) + '</div>' +
+      '<div class="row"><span class="field-label X2">' + d.r_comp + '</span><span class="field-label">' + r.KafaaRate + '</span>' + badge(r.KafaaRate) + '</div>' +
+      '<div class="row"><span class="field-label X2">' + d.r_flex + '</span><span class="field-label">' + r.Final + '</span>' + badge(r.Final, true) + '</div>';
   }
 
   function applyLang() {
-    const d = t[lang];
+    var d = t[lang];
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.getElementById('langBtn').textContent = d.switchBtn;
@@ -610,4 +636,24 @@
     document.getElementById('h_unified').textContent = d.unified;
     document.getElementById('l_attr').textContent = d.attr;
     document.getElementById('l_weight').textContent = d.weight;
-    document.getElementById('h_flex').textContent
+    document.getElementById('h_flex').textContent = d.flexTitle;
+    document.getElementById('l_flexCol').textContent = d.flexCol;
+    document.getElementById('l_rateCol').textContent = d.rateCol;
+    document.getElementById('l_mutual').textContent = d.mutual;
+    document.getElementById('l_resEff').textContent = d.resEff;
+    document.getElementById('l_compEff').textContent = d.compEff;
+    document.getElementById('h_results').textContent = d.resultsTitle;
+    renderDynamic();
+    renderResults();
+  }
+
+  function toggleLang() {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    applyLang();
+  }
+
+  setBg('loginScreen', 'login.png');
+  applyLang();
+</script>
+</body>
+</html>
