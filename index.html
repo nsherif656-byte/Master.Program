@@ -1,4 +1,613 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Accountant</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/x-icon" href="favicon.ico"><!--
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,400italic">
-  --><link href="styles.c09ac8ad27cb33352ac9.bundle.css" rel="stylesheet"/></head><body><app-root>Loading...</app-root><script type="text/javascript" src="inline.d37524a14494e7029d87.bundle.js"></script><script type="text/javascript" src="polyfills.8d35624df4488d04ec77.bundle.js"></script><script type="text/javascript" src="main.d24510a4ceda4fc9d129.bundle.js"></script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>SFM Program - Accountant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <style>
+    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+    body, html { margin: 0; padding: 0; height: 100%; }
+
+    .lang-btn {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 9999;
+      padding: 8px 18px;
+      background: #ffa500;
+      color: #000;
+      border: 2px solid #000;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .container {
+      min-height: 100vh;
+      width: 100%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      padding: 20px;
+    }
+
+    .login {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-box {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 25px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .login-box label {
+      display: block;
+      background: #ffa500;
+      color: #000;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+
+    .login-box input {
+      padding: 10px;
+      width: 220px;
+      font-size: 15px;
+    }
+
+    .login-box button {
+      padding: 10px 18px;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .panel {
+      width: 720px;
+      max-width: 96%;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 10px auto;
+      text-align: center;
+    }
+
+    ul li {
+      display: inline-block;
+      min-width: 130px;
+      padding: 10px;
+      margin: 3px;
+      background: black;
+      color: white;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    ul li:hover, ul li.active, .ul2 li.active2 {
+      background: greenyellow;
+      color: black;
+      font-weight: bold;
+    }
+
+    .row {
+      padding: 5px 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    label {
+      width: 22%;
+      display: inline-block;
+      padding: 6px;
+      text-align: center;
+      color: #000;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    label.X2 { width: 45%; text-align: start; }
+
+    input[type="number"] {
+      padding: 8px;
+      width: 20%;
+      min-width: 110px;
+      border: 1px solid #999;
+      border-radius: 4px;
+    }
+
+    button.add-btn {
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    h3 { margin: 12px 0 6px; color: #111; }
+
+    .badge {
+      padding: 14px 20px;
+      border-radius: 50%;
+      color: #000;
+      font-weight: bold;
+      display: inline-block;
+      min-width: 70px;
+      text-align: center;
+    }
+    .yellow { background-color: yellow; border: 1px solid #cc0; }
+    .chartreuse { background-color: chartreuse; border: 1px solid #6c0; }
+    .green { background-color: green; color: #fff; border: 1px solid green; }
+    .red { background-color: red; color: #fff; border: 1px solid red; }
+
+    textarea {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    .hidden { display: none !important; }
+    .error { color: red; font-weight: bold; margin-top: 8px; }
+  </style>
+</head>
+<body>
+
+  <button class="lang-btn" id="langBtn" onclick="toggleLang()">English</button>
+
+  <!-- شاشة الدخول -->
+  <div id="loginScreen" class="container login">
+    <div class="login-box">
+      <label id="lblPassword">كلمة المرور</label>
+      <div>
+        <input type="password" id="passwordInput" placeholder="كلمة المرور" />
+        <button id="btnLogin" onclick="logIn()">دخول</button>
+      </div>
+      <div id="loginError" class="error"></div>
+    </div>
+  </div>
+
+  <!-- الشاشة الرئيسية -->
+  <div id="appScreen" class="container hidden">
+    <div class="panel">
+      <ul>
+        <li id="nav1" class="active" onclick="setStep(1)">الموارد الإستراتيجية</li>
+        <li id="nav2" onclick="setStep(2)">الكفاءات الإدارية</li>
+        <li id="nav3" onclick="setStep(3)">المرونة الإستراتيجية</li>
+        <li id="nav4" onclick="setStep(4)">النتائج والتوصيات</li>
+      </ul>
+
+      <ul id="subNav" class="ul2 hidden">
+        <li id="sub1" class="active2" onclick="setStep2(1)">قياس الخبرة</li>
+        <li id="sub2" onclick="setStep2(2)">قياس الإبتكارية</li>
+        <li id="sub3" onclick="setStep2(3)">قياس الفعالية</li>
+        <li id="sub4" onclick="setStep2(4)">توقيت القرار</li>
+      </ul>
+
+      <!-- الخطوة 1 -->
+      <div id="step1">
+        <div class="row">
+          <label id="l_shares">عدد الأسهم المتداولة</label>
+          <input type="number" step="0.01" id="AshomNum" oninput="calc()" />
+        </div>
+        <div class="row">
+          <label id="l_price">السعر السوقي للسهم</label>
+          <input type="number" step="0.01" id="AshumPrice" oninput="calc()" />
+        </div>
+        <div class="row">
+          <label id="l_book">القيمة الدفترية</label>
+          <input type="number" step="0.01" id="QD" oninput="calc()" />
+        </div>
+        <div class="row">
+          <label id="l_rateFirm">م.م.ع الأصول للمنشأة</label>
+          <input type="number" step="0.01" max="1" id="RateOsolMonnsha2a" oninput="calc()" />
+        </div>
+        <div class="row">
+          <label id="l_rateInd">م.م.ع الأصول للصناعة</label>
+          <input type="number" step="0.01" max="1" id="RateOsolSena3ya" oninput="calc()" />
+        </div>
+        <h3 id="h_otherRes">موارد استراتيجية أخرى يجب إضافتها</h3>
+        <div class="row">
+          <input type="number" step="0.01" id="m0" placeholder="الشهرة" oninput="calc()" /> +
+          <input type="number" step="0.01" id="m1" placeholder="براءة إختراع" oninput="calc()" /> +
+          <input type="number" step="0.01" id="m2" placeholder="حق إنتفاع" oninput="calc()" /> +
+          <input type="number" step="0.01" id="m3" placeholder="أخرى" oninput="calc()" />
+        </div>
+        <div class="row">
+          <label id="l_totalAssets">إجمالي أصول المنشأة</label>
+          <input type="number" step="0.01" id="OsolTotal" oninput="calc()" />
+        </div>
+      </div>
+
+      <!-- الخطوة 2 -->
+      <div id="step2" class="hidden">
+        <div id="step2_1">
+          <h3 id="h_exp">قياس خبرة الكفاءات الإدارية</h3>
+          <div id="amleenContainer"></div>
+        </div>
+
+        <div id="step2_2" class="hidden">
+          <h3 id="h_innov">قياس الإبتكارية</h3>
+          <div id="ebtqarsContainer" class="row"></div>
+          <button class="add-btn" onclick="addEbtqar()">+</button>
+        </div>
+
+        <div id="step2_3" class="hidden">
+          <h3 id="h_eff">شاشة قياس الفعالية</h3>
+          <div id="engazContainer"></div>
+        </div>
+
+        <div id="step2_4" class="hidden">
+          <h3 id="h_timing">توقيت القرارات الإستراتيجية</h3>
+          <div class="row">
+            <label id="l_onTime">ق الوقت المناسب</label>
+            <label id="l_totalDec">ج القرارات الإستراتيجية</label>
+          </div>
+          <div class="row">
+            <input type="number" step="0.01" id="StrategeCount" oninput="calc()" />
+            <input type="number" step="0.01" id="StrategeTotal" oninput="calc()" />
+          </div>
+          <hr />
+          <h3 id="h_unified" style="text-align:center">مقياس موحد للكفاءات الإدارية</h3>
+          <div class="row">
+            <label id="l_attr">الخاصية</label>
+            <label id="l_weight">الوزن النسبي</label>
+          </div>
+          <div id="kafaaContainer"></div>
+        </div>
+      </div>
+
+      <!-- الخطوة 3 -->
+      <div id="step3" class="hidden">
+        <h3 id="h_flex">شاشة قياس المرونة الاستراتيجية</h3>
+        <div class="row">
+          <label class="X2" id="l_flexCol">المرونة الإستراتيجية</label>
+          <label id="l_rateCol">معدل</label>
+        </div>
+        <div class="row">
+          <label class="X2" id="l_mutual">التأثير المتبادل للموارد والكفاءات</label>
+          <input type="number" step="0.01" id="Final1" value="0.15" oninput="calc()" />
+        </div>
+        <div class="row">
+          <label class="X2" id="l_resEff">تأثير الموارد الإستراتيجية في المرونة</label>
+          <input type="number" step="0.01" id="Final2" value="0.45" oninput="calc()" />
+        </div>
+        <div class="row">
+          <label class="X2" id="l_compEff">تأثير الكفاءات الإدارية في المرونة</label>
+          <input type="number" step="0.01" id="Final3" value="0.4" oninput="calc()" />
+        </div>
+      </div>
+
+      <!-- الخطوة 4 -->
+      <div id="step4" class="hidden">
+        <h3 id="h_results">شاشة النتائج</h3>
+        <div id="resultsContainer"></div>
+        <textarea id="resultText" rows="6"></textarea>
+      </div>
+    </div>
+  </div>
+
+<script>
+  let lang = 'ar';
+  let currentStep = 1;
+  let currentStep2 = 1;
+
+  const t = {
+    ar: {
+      switchBtn: 'English', password: 'كلمة المرور', login: 'دخول', wrongPass: 'كلمة المرور خاطئة',
+      nav1: 'الموارد الإستراتيجية', nav2: 'الكفاءات الإدارية', nav3: 'المرونة الإستراتيجية', nav4: 'النتائج والتوصيات',
+      sub1: 'قياس الخبرة', sub2: 'قياس الإبتكارية', sub3: 'قياس الفعالية', sub4: 'توقيت القرار',
+      shares: 'عدد الأسهم المتداولة', price: 'السعر السوقي للسهم', book: 'القيمة الدفترية',
+      rateFirm: 'م.م.ع الأصول للمنشأة', rateInd: 'م.م.ع الأصول للصناعة',
+      otherRes: 'موارد استراتيجية أخرى يجب إضافتها',
+      m0: 'الشهرة', m1: 'براءة إختراع', m2: 'حق إنتفاع', m3: 'أخرى',
+      totalAssets: 'إجمالي أصول المنشأة',
+      expTitle: 'قياس خبرة الكفاءات الإدارية', empCount: 'عدد الأفراد', yearsCount: 'عدد السنوات',
+      innovTitle: 'قياس الإبتكارية', effTitle: 'شاشة قياس الفعالية',
+      actual: 'الفعلي', target: 'المستهدف', weight: 'الوزن النسبي',
+      timingTitle: 'توقيت القرارات الإستراتيجية', onTime: 'ق في الوقت المناسب', totalDec: 'ج القرارات الإستراتيجية',
+      unified: 'مقياس موحد للكفاءات الإدارية', attr: 'الخاصية',
+      flexTitle: 'شاشة قياس المرونة الاستراتيجية', flexCol: 'المرونة الإستراتيجية', rateCol: 'معدل',
+      mutual: 'التأثير المتبادل للموارد والكفاءات', resEff: 'تأثير الموارد الإستراتيجية في المرونة', compEff: 'تأثير الكفاءات الإدارية في المرونة',
+      resultsTitle: 'شاشة النتائج',
+      r_res: 'الموارد الاستراتيجية', r_exp: 'خبرة الكفاءات بالمنشأة', r_innov: 'درجة الإبتكار',
+      r_eff: 'مقدار الفعالية', r_timing: 'وقتية القرار', r_comp: 'الكفاءات الإدارية', r_flex: 'المرونة الاستراتيجية',
+      weak: 'ضعيف', normal: 'متوسط', strong: 'قوي', danger: 'خطر'
+    },
+    en: {
+      switchBtn: 'العربية', password: 'Password', login: 'Login', wrongPass: 'Wrong password',
+      nav1: 'Strategic Resources', nav2: 'Managerial Competencies', nav3: 'Strategic Flexibility', nav4: 'Results & Recommendations',
+      sub1: 'Experience', sub2: 'Innovation', sub3: 'Effectiveness', sub4: 'Decision Timing',
+      shares: 'Outstanding Shares', price: 'Market Share Price', book: 'Book Value',
+      rateFirm: 'Firm Assets Rate', rateInd: 'Industry Assets Rate',
+      otherRes: 'Other Strategic Resources to Add',
+      m0: 'Goodwill', m1: 'Patent', m2: 'Usufruct Right', m3: 'Other',
+      totalAssets: 'Total Firm Assets',
+      expTitle: 'Managerial Experience Measurement', empCount: 'Staff Count', yearsCount: 'Years',
+      innovTitle: 'Innovation Measurement', effTitle: 'Effectiveness Measurement',
+      actual: 'Actual', target: 'Target', weight: 'Weight',
+      timingTitle: 'Strategic Decision Timing', onTime: 'On-time Decisions', totalDec: 'Total Strategic Decisions',
+      unified: 'Unified Scale for Managerial Competencies', attr: 'Attribute',
+      flexTitle: 'Strategic Flexibility Measurement', flexCol: 'Strategic Flexibility', rateCol: 'Rate',
+      mutual: 'Mutual Effect of Resources & Competencies', resEff: 'Resources Effect on Flexibility', compEff: 'Competencies Effect on Flexibility',
+      resultsTitle: 'Results Screen',
+      r_res: 'Strategic Resources', r_exp: 'Competencies Experience', r_innov: 'Innovation Degree',
+      r_eff: 'Effectiveness Level', r_timing: 'Decision Timeliness', r_comp: 'Managerial Competencies', r_flex: 'Strategic Flexibility',
+      weak: 'Weak', normal: 'Normal', strong: 'Strong', danger: 'Danger'
+    }
+  };
+
+  const state = {
+    Amleen: [
+      { ar: 'الإدارة العليا', en: 'Top Management', items: [{ num: '', years: '' }] },
+      { ar: 'الإدارة الوسطي', en: 'Middle Management', items: [{ num: '', years: '' }] },
+      { ar: 'الإدارة التشغيلية', en: 'Operational Management', items: [{ num: '', years: '' }] }
+    ],
+    Ebtqars: [
+      { ar: 'الإبتكارات في المنتجات', en: 'Product Innovations', value: '' },
+      { ar: 'الإبتكارات في الأنشطة الأساسية', en: 'Primary Activities', value: '' },
+      { ar: 'الإبتكارات في الأنشطة الداعمة', en: 'Support Activities', value: '' }
+    ],
+    Engaz: [
+      { ar: 'الأهداف المالية (الربح)', en: 'Financial Goals (Profit)', actual: '', target: '', weight: 0.3 },
+      { ar: 'أهداف العملاء (خفض الشكاوي)', en: 'Customer Goals', actual: '', target: '', weight: 0.25 },
+      { ar: 'الأهداف الإنتاجية (حجم الإنتاج)', en: 'Production Goals', actual: '', target: '', weight: 0.1 },
+      { ar: 'أهداف العاملين (حوافز)', en: 'Employee Goals', actual: '', target: '', weight: 0.15 },
+      { ar: 'أهداف التدريب والتطوير (المنفق)', en: 'Training & Development', actual: '', target: '', weight: 0.2 }
+    ],
+    Kafaa: [
+      { ar: 'الخبرة', en: 'Experience', key: 'DaragaKhebra', rate: 0.25 },
+      { ar: 'الابتكار', en: 'Innovation', key: 'EbtqarsRate', rate: 0.3 },
+      { ar: 'الفعالية', en: 'Effectiveness', key: 'EngaxRate', rate: 0.25 },
+      { ar: 'توقيت القرار', en: 'Decision Timing', key: 'StrategeSpeed', rate: 0.2 }
+    ],
+    results: { EgmaliRange: 0, DaragaKhebra: 0, EbtqarsRate: 0, EngaxRate: 0, StrategeSpeed: 0, KafaaRate: 0, Final: 0 }
+  };
+
+  function setBg(elId, fileName) {
+    const el = document.getElementById(elId);
+    const img = new Image();
+    img.onload = () => el.style.backgroundImage = `url('assets/${fileName}')`;
+    img.onerror = () => el.style.backgroundImage = `url('${fileName}')`;
+    img.src = `assets/${fileName}`;
+  }
+
+  function logIn() {
+    const pass = document.getElementById('passwordInput').value;
+    if (pass === 'sherif') {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('appScreen').classList.remove('hidden');
+      document.getElementById('loginError').textContent = '';
+      setStep(1);
+    } else {
+      document.getElementById('loginError').textContent = t[lang].wrongPass;
+    }
+  }
+
+  function setStep(s) {
+    currentStep = s;
+    for (let i = 1; i <= 4; i++) {
+      document.getElementById('step' + i).classList.toggle('hidden', i !== s);
+      document.getElementById('nav' + i).classList.toggle('active', i === s);
+    }
+    document.getElementById('subNav').classList.toggle('hidden', s !== 2);
+    setBg('appScreen', s + '.png');
+    if (s === 4) renderResults();
+  }
+
+  function setStep2(s2) {
+    currentStep2 = s2;
+    for (let i = 1; i <= 4; i++) {
+      document.getElementById('step2_' + i).classList.toggle('hidden', i !== s2);
+      document.getElementById('sub' + i).classList.toggle('active2', i === s2);
+    }
+  }
+
+  function renderDynamic() {
+    const d = t[lang];
+    const amDiv = document.getElementById('amleenContainer');
+    amDiv.innerHTML = '';
+    state.Amleen.forEach((grp, ii) => {
+      const lbl = document.createElement('h4');
+      lbl.textContent = grp[lang];
+      amDiv.appendChild(lbl);
+      grp.items.forEach((it, i) => {
+        const row = document.createElement('div');
+        row.className = 'row';
+        row.innerHTML = `
+          <input type="number" step="0.01" placeholder="${d.empCount}" value="${it.num}" oninput="state.Amleen[${ii}].items[${i}].num=this.value; calc()" />
+          <input type="number" step="0.01" placeholder="${d.yearsCount}" value="${it.years}" oninput="state.Amleen[${ii}].items[${i}].years=this.value; calc()" />
+          ${i === grp.items.length - 1 ? `<button class="add-btn" onclick="state.Amleen[${ii}].items.push({num:'',years:''}); renderDynamic()">+</button>` : ''}
+        `;
+        amDiv.appendChild(row);
+      });
+    });
+
+    const ebDiv = document.getElementById('ebtqarsContainer');
+    ebDiv.innerHTML = '';
+    state.Ebtqars.forEach((eb, i) => {
+      ebDiv.innerHTML += `<input type="number" step="0.01" placeholder="${eb[lang]}" value="${eb.value}" oninput="state.Ebtqars[${i}].value=this.value; calc()" />`;
+    });
+
+    const enDiv = document.getElementById('engazContainer');
+    enDiv.innerHTML = '';
+    state.Engaz.forEach((en, i) => {
+      enDiv.innerHTML += `
+        <h4 style="margin:6px 0">${en[lang]}</h4>
+        <div class="row">
+          <input type="number" step="0.01" placeholder="${d.actual}" value="${en.actual}" oninput="state.Engaz[${i}].actual=this.value; calc()" />
+          <input type="number" step="0.01" placeholder="${d.target}" value="${en.target}" oninput="state.Engaz[${i}].target=this.value; calc()" />
+          <input type="number" step="0.01" placeholder="${d.weight}" value="${en.weight}" oninput="state.Engaz[${i}].weight=this.value; calc()" />
+        </div>`;
+    });
+
+    const kfDiv = document.getElementById('kafaaContainer');
+    kfDiv.innerHTML = '';
+    state.Kafaa.forEach((kf, i) => {
+      kfDiv.innerHTML += `
+        <div class="row">
+          <label>${kf[lang]}</label>
+          <input type="number" step="0.01" placeholder="${d.weight}" value="${kf.rate}" oninput="state.Kafaa[${i}].rate=this.value; calc()" />
+        </div>`;
+    });
+  }
+
+  function addEbtqar() {
+    state.Ebtqars.push({ ar: 'أخرى', en: 'Other', value: '' });
+    renderDynamic();
+  }
+
+  function num(id) { return parseFloat(document.getElementById(id).value) || 0; }
+
+  function calc() {
+    const qs = num('AshumPrice') * num('AshomNum');
+    const dv = qs - num('QD');
+    const tt = num('RateOsolMonnsha2a') - num('RateOsolSena3ya');
+    const withOut = parseFloat((tt * dv).toFixed(2));
+    const safi = dv - withOut;
+    const mowared = num('m0') + num('m1') + num('m2') + num('m3');
+    const egmali = safi + mowared;
+    const osolTotal = num('OsolTotal');
+    const egmaliRange = osolTotal ? parseFloat((egmali / osolTotal).toFixed(3)) : 0;
+
+    let totalExp = 0, countExp = 0;
+    state.Amleen.forEach(g => g.items.forEach(it => {
+      const n = parseFloat(it.num) || 0;
+      const y = parseFloat(it.years) || 0;
+      totalExp += n * y;
+      countExp += n;
+    }));
+    const range = countExp ? totalExp / countExp : 0;
+    let daragaKhebra = 0;
+    if (range > 0) {
+      if (range <= 2) daragaKhebra = 0.2;
+      else if (range <= 6) daragaKhebra = 0.4;
+      else if (range <= 10) daragaKhebra = 0.6;
+      else if (range <= 15) daragaKhebra = 0.8;
+      else daragaKhebra = 1;
+    }
+
+    const sTotal = num('StrategeTotal');
+    const strategeSpeed = sTotal ? parseFloat((num('StrategeCount') / sTotal).toFixed(3)) : 0;
+
+    let ebTotal = 0;
+    state.Ebtqars.forEach(e => ebTotal += parseFloat(e.value) || 0);
+    let ebRate = 0;
+    if (ebTotal > 0) {
+      if (ebTotal <= 2) ebRate = 0.2;
+      else if (ebTotal <= 6) ebRate = 0.4;
+      else if (ebTotal <= 10) ebRate = 0.6;
+      else if (ebTotal <= 15) ebRate = 0.8;
+      else ebRate = 1;
+    }
+
+    let engTotal = 0;
+    state.Engaz.forEach(e => {
+      const a = parseFloat(e.actual) || 0;
+      const tg = parseFloat(e.target) || 0;
+      const w = parseFloat(e.weight) || 0;
+      const ratio = tg ? a / tg : 0;
+      engTotal += ratio * w;
+    });
+    const engaxRate = parseFloat(engTotal.toFixed(3));
+
+    state.results.EgmaliRange = egmaliRange;
+    state.results.DaragaKhebra = daragaKhebra;
+    state.results.EbtqarsRate = ebRate;
+    state.results.EngaxRate = engaxRate;
+    state.results.StrategeSpeed = strategeSpeed;
+
+    let kTotal = 0;
+    state.Kafaa.forEach(k => kTotal += (parseFloat(state.results[k.key]) || 0) * (parseFloat(k.rate) || 0));
+    const kafaaRate = parseFloat(kTotal.toFixed(2));
+    state.results.KafaaRate = kafaaRate;
+
+    const finalVal = parseFloat((num('Final1') + (egmaliRange * num('Final2')) + (kafaaRate * num('Final3'))).toFixed(3));
+    state.results.Final = finalVal;
+
+    document.getElementById('resultText').value = egmaliRange <= 0.3 ? t[lang].weak : (egmaliRange <= 0.5 ? t[lang].normal : t[lang].strong);
+    if (currentStep === 4) renderResults();
+  }
+
+  function badge(val, isFinal) {
+    const d = t[lang];
+    if (!val || val <= 0) return '';
+    if (isFinal) {
+      if (val <= 0.3) return `<span class="badge yellow">${d.weak}</span>`;
+      if (val <= 0.6) return `<span class="badge chartreuse">${d.normal}</span>`;
+      if (val <= 0.95) return `<span class="badge green">${d.strong}</span>`;
+      return `<span class="badge red">${d.danger}</span>`;
+    }
+    if (val <= 0.3) return `<span class="badge yellow">${d.weak}</span>`;
+    if (val <= 0.7) return `<span class="badge chartreuse">${d.normal}</span>`;
+    return `<span class="badge green">${d.strong}</span>`;
+  }
+
+  function renderResults() {
+    const d = t[lang], r = state.results;
+    document.getElementById('resultsContainer').innerHTML = `
+      <div class="row"><label class="X2">${d.r_res}</label><label>${r.EgmaliRange}</label>${badge(r.EgmaliRange)}</div>
+      <div class="row"><label class="X2">${d.r_exp}</label><label>${r.DaragaKhebra}</label>${badge(r.DaragaKhebra)}</div>
+      <div class="row"><label class="X2">${d.r_innov}</label><label>${r.EbtqarsRate}</label>${badge(r.EbtqarsRate)}</div>
+      <div class="row"><label class="X2">${d.r_eff}</label><label>${r.EngaxRate}</label>${badge(r.EngaxRate)}</div>
+      <div class="row"><label class="X2">${d.r_timing}</label><label>${r.StrategeSpeed}</label>${badge(r.StrategeSpeed)}</div>
+      <div class="row"><label class="X2">${d.r_comp}</label><label>${r.KafaaRate}</label>${badge(r.KafaaRate)}</div>
+      <div class="row"><label class="X2">${d.r_flex}</label><label>${r.Final}</label>${badge(r.Final, true)}</div>
+    `;
+  }
+
+  function applyLang() {
+    const d = t[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('langBtn').textContent = d.switchBtn;
+    document.getElementById('lblPassword').textContent = d.password;
+    document.getElementById('passwordInput').placeholder = d.password;
+    document.getElementById('btnLogin').textContent = d.login;
+    document.getElementById('nav1').textContent = d.nav1;
+    document.getElementById('nav2').textContent = d.nav2;
+    document.getElementById('nav3').textContent = d.nav3;
+    document.getElementById('nav4').textContent = d.nav4;
+    document.getElementById('sub1').textContent = d.sub1;
+    document.getElementById('sub2').textContent = d.sub2;
+    document.getElementById('sub3').textContent = d.sub3;
+    document.getElementById('sub4').textContent = d.sub4;
+    document.getElementById('l_shares').textContent = d.shares;
+    document.getElementById('l_price').textContent = d.price;
+    document.getElementById('l_book').textContent = d.book;
+    document.getElementById('l_rateFirm').textContent = d.rateFirm;
+    document.getElementById('l_rateInd').textContent = d.rateInd;
+    document.getElementById('h_otherRes').textContent = d.otherRes;
+    document.getElementById('m0').placeholder = d.m0;
+    document.getElementById('m1').placeholder = d.m1;
+    document.getElementById('m2').placeholder = d.m2;
+    document.getElementById('m3').placeholder = d.m3;
+    document.getElementById('l_totalAssets').textContent = d.totalAssets;
+    document.getElementById('h_exp').textContent = d.expTitle;
+    document.getElementById('h_innov').textContent = d.innovTitle;
+    document.getElementById('h_eff').textContent = d.effTitle;
+    document.getElementById('h_timing').textContent = d.timingTitle;
+    document.getElementById('l_onTime').textContent = d.onTime;
+    document.getElementById('l_totalDec').textContent = d.totalDec;
+    document.getElementById('h_unified').textContent = d.unified;
+    document.getElementById('l_attr').textContent = d.attr;
+    document.getElementById('l_weight').textContent = d.weight;
+    document.getElementById('h_flex').textContent
