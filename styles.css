@@ -1,0 +1,51 @@
+/* You can add global styles to this file, and also import other style files */
+@import '~@angular/material/prebuilt-themes/indigo-pink.css';
+
+html{
+    /*background: url('assets/bg.jpg');*/
+    background-position: center center;
+    background-size: cover;
+  }
+html,body,app-root,.container{
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  padding: 0px;
+  margin: 0px;
+  background-size:cover;
+  background-position: center center;  
+  }
+  .container label{
+    background: orange;
+    border-radius: 10px;
+  }
+  h3{
+
+    text-align: center;
+    background: orange;
+    width: 300px;
+    border-radius: 10px;
+    margin: 10px auto;
+    padding: 10px;
+  }
+  .container.login label{
+    margin: 15% 15% 10px 10px;
+    color: white;
+    font-size: 25px;
+    display: block;
+  }
+  .container.login p.error
+  {
+    padding: 10px 15% 0px 0px;
+    color: white;
+    font-size: 25px;
+    display: block;
+
+  }
+  .container.login input{
+
+    margin-right: 10%;
+  }
+  .container.login button{
+    font-size: 20px;
+  }
