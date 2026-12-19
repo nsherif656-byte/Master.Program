@@ -1,0 +1,83 @@
+
+.example-form {
+    min-width: 150px;
+    max-width: 500px;
+    width: 100%;
+  }
+  
+  .example-full-width {
+    width: 100%;
+  }
+  div{
+    width:700px;
+    margin: 0px auto;
+    display: block
+  }
+  div input{
+    padding: 10px;
+    width:19%;
+  }
+  label{
+    width: 19%;
+    display: inline-block;
+    padding: 10px;
+    text-align: center;
+  } 
+  p{
+    padding: 5px;
+    margin: 0px;
+  }
+  ul{
+
+    width: 55%;
+    margin: 10px auto;
+  }
+  ul li{
+    display: inline-block;
+    width:110px;
+    padding: 10px;
+    background: black;
+    color:white;
+    cursor: pointer;
+  }
+.X2{
+  width:40%;
+}
+  ul li:hover,ul li.active{
+    background: greenyellow;
+    color: black;
+    
+  }
+ .ul2 li.active2{
+    background: greenyellow;
+    color:black;
+    
+  }
+  .yellow{
+    background-color:yellow;
+    padding: 25px;
+    border-radius: 50%;
+    border: 1px solid yellow;
+  }
+  .red{
+    background-color:red;
+    padding: 25px;
+    border-radius: 50%;
+    border: 1px solid red;
+  }
+  .green{
+    background-color:green;
+    padding: 25px;
+    border-radius: 50%;
+    border: 1px solid green;
+  }
+  .chartreuse{
+    background-color:chartreuse;
+    padding: 25px;
+    border-radius: 50%;
+    border: 1px solid chartreuse;
+
+  }
+  .container label{
+    color: black;
+  }

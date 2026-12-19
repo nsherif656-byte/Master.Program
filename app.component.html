@@ -1,0 +1,274 @@
+<div  dir="rtl" *ngIf="!logedIn" class="container login" style="background-image:url('assets/login.png')">
+      <p>
+            <label>
+              كلمة المرور
+            </label>
+            <input type="password" [(ngModel)]="password" placeholder="كلمة المرور"/>
+            <button (click)="LogIn()">دخول</button>
+        </p>
+      <p class="error" [innerHTML]="error" style="color:red"></p>
+</div>
+<div dir="rtl" *ngIf="logedIn" class="container" [ngStyle]="{'background-image':'url(assets/'+Step+'.png)'}">
+    <ul>
+        <li (click)="Step=1"  [ngClass]="{'active':Step==1}">الموارد الإستراتيجية</li>
+        <li (click)="Step=2;Step2=1"  [ngClass]="{'active':Step==2}">
+          الكفاءات الإدارية
+        </li>
+        <li (click)="Step=3"  [ngClass]="{'active':Step==3}">المرونة الإستراتيجية</li>
+        <li (click)="Step=4"  [ngClass]="{'active':Step==4}">النتائج والتوصيات</li>
+      </ul>
+
+    <ul class="ul2" *ngIf="Step==2">
+        <li (click)="Step2=1"  [ngClass]="{'active2':Step2==1}">قياس الخبرة</li>
+        <li (click)="Step2=2"  [ngClass]="{'active2':Step2==2}">قياس الإبتكارية</li>
+        <li (click)="Step2=3"  [ngClass]="{'active2':Step2==3}">قياس الفعالية</li>
+        <li (click)="Step2=4"  [ngClass]="{'active2':Step2==4}">توقيت القرار</li>
+      </ul>
+    <div *ngIf="Step==1">
+        <p>
+          <label>عدد الأسهم المتداولة</label>
+          <input type="number" step="0.01" size="20" placeholder="عدد الأسهم المتداولة" [(ngModel)]="Obj.AshomNum" (change)="Change()"/> 
+          <!--<label>القيمة السوقية</label>-->
+        </p>
+        <p>
+          <label>السعر السوقي السهم</label>
+          <input type="number" step="0.01" size="20" placeholder="السعر السوقي السهم"  [(ngModel)]="Obj.AshumPrice" (change)="Change()"/>  
+          <!--<input type="number" step="0.01" size="20" placeholder="القيمة السوقية"  [(ngModel)]="Obj.QS" readonly (change)="Change()"/>-->
+        </p>
+        <p>
+          <!--<label>القيمة السوقية</label>-->
+          <label>القيمة الدفترية</label>
+          <input type="number" step="0.01" size="20" placeholder="حقوق الملكية"  [(ngModel)]="Obj.QD" (change)="Change()"/>  
+          <!--<label>فرق القيمتين</label>-->
+        </p>
+        <p>
+          <!--<input type="number" readonly step="0.01" size="20" placeholder="القيمة السوقية" [(ngModel)]="Obj.QS" (change)="Change()"/> -->
+          <!--<input type="number" step="0.01" size="20" placeholder="Difference Values"  [(ngModel)]="Obj.DV" readonly (change)="Change()"/>-->
+        </p>
+        <p>
+          <!--<input type="number" step="0.01" size="20" placeholder="Difference Values" [(ngModel)]="Obj.DV" readonly (change)="Change()"/>-->
+          <label>م.م.ع الاصول للمنشأة</label>
+          <input type="number" step="0.01" max="1" size="20"  [(ngModel)]="Obj.RateOsolMonnsha2a" placeholder="م.م.ع الأصول للمنشأة" (change)="Change()"/>
+          <!--<input type="number" step="0.01" size="20" placeholder="القيمة الواجب إستبعادها"  [(ngModel)]="Obj.WithOutQima" readonly (change)="Change()"/>-->
+        </p>
+        <p>
+          <!--<label>فرق القيمتين</label>-->
+          <label>م.م.ع الاصول للصناعة</label>
+          <input type="number" step="0.01" max="1" size="20" placeholder="م.م.ع الأصول للصناعة" [(ngModel)]="Obj.RateOsolSena3ya" (change)="Change()"/>
+          
+          <!--<label>ق الواجب إستبعادها</label>-->
+        </p>
+        <!--
+        <p>
+          <label>فرق القيمتين</label>
+          <label>ق الواجب إستبعادها</label>
+          <label>ص فرق القيمتين</label>
+        </p>
+        <p>
+          <input type="number" step="0.01" size="20" placeholder="Difference Values"  [(ngModel)]="Obj.DV" readonly (change)="Change()"/> 
+          <input type="number" step="0.01" size="20" placeholder="القيمة الواجب إستبعادها"  [(ngModel)]="Obj.WithOutQima" readonly (change)="Change()" />  
+          <input type="number" step="0.01" size="20" placeholder="صافي فرق القيمتين"  [(ngModel)]="Obj.Safi" readonly  (change)="Change()"/>
+        </p>
+        -->
+        <h3>موارد استراتيجية اخري يجب اضافتها</h3>
+        <p >
+          <input type="number" step="0.01" size="20" placeholder="الشهرة" [(ngModel)]="Obj.Mowareds[0]" (change)="Change()" /> 
+          + 
+          <input type="number" step="0.01" size="20" placeholder="براءة إختراع" [(ngModel)]="Obj.Mowareds[1]" (change)="Change()" /> 
+          +
+          <input type="number" step="0.01" size="20" placeholder="حق إنتفاع" [(ngModel)]="Obj.Mowareds[2]" (change)="Change()" /> 
+          +
+          <input type="number" step="0.01" size="20" placeholder="أخري" [(ngModel)]="Obj.Mowareds[3]" (change)="Change()" /> 
+          <!--= 
+          <input type="number" step="0.01" size="20" placeholder="الإجمالي" [(ngModel)]="Obj.MowaredStratejya" readonly  (change)="Change()"/>-->
+        </p>
+        <!--
+      <p>
+        <label>صافي فرق القيمتين</label>
+        <label>الموارد الاستراتيجية</label>
+        <label>اجمالي موارد الإستراتيجية</label>
+      </p>
+      <p>
+        <input type="number" step="0.01" size="20" placeholder="صافي فرق القيمتين" [(ngModel)]="Obj.Safi" readonly (change)="Change()" /> 
+        <input type="number" step="0.01" size="20" placeholder="الموارد الاستراتيجية الأخري" [(ngModel)]="Obj.MowaredStratejya" readonly  (change)="Change()"/>  
+        <input type="number" step="0.01" size="20" placeholder="إجمالي الموارد الإستراتيجية" [(ngModel)]="Obj.Egmali" readonly/>
+      </p>-->
+      <p>
+          <!--<label>ج موارد الإستراتيجية</label>-->
+          <label>إجمالي أصول المنشاة</label>
+          <input type="number" step="0.01" size="20" placeholder="أجمالي أصول المنشأة" [(ngModel)]="Obj.OsolTotal"  (change)="Change()"/>  
+          <!--<label>ن الموارد الإستراتيجية</label>-->
+      </p>
+      <p>
+        <!--<input type="number" step="0.01" size="20" placeholder="إجمالي الموارد الإستراتيجية" [(ngModel)]="Obj.Egmali" readonly/>
+        / -->
+        <!--= 
+        <input type="number" step="0.01" size="20" placeholder="الموارد الإستراتيجية" [(ngModel)]="Obj.EgmaliRange" readonly/>-->
+      </p>
+    </div>
+    <div *ngIf="Step==2">
+        <div *ngIf="Step2==1">
+            <h3>قياس خبرة الكفاءات الإدارية</h3>
+        <!--<p>
+            <label>عدد الأفراد</label>
+            <label>عدد السنوات</label>
+          <label>الإجمالي</label>
+        </p>-->
+        <div *ngFor="let item1 of Obj.Amleen;let ii=index">
+          <label>{{item1.label}}</label>
+          <p *ngFor="let item of item1.items;let i =index" >
+              <input type="number" step="0.01" size="20" placeholder="عدد الأفراد" [(ngModel)]="item.num" (change)="Change()" /> 
+              <input type="number" step="0.01" size="20" placeholder="عدد السنوات" [(ngModel)]="item.years"  (change)="Change()"/>  
+              <!--<input type="number" step="0.01" size="20" placeholder="الإجمالي" [(ngModel)]="item.total" readonly/>-->
+              <!--<button *ngIf="i!= item1.items.length-1" (click)="removeItem(ii,i)">-</button>-->
+              <button *ngIf="i== item1.items.length-1" (click)="item1.items.push({num:'',years:'',total:''})">+</button>
+            </p>
+        </div>
+        <!--
+        <label>المتوسط</label>
+        <label>(المجموع/الأفراد)</label>
+        <input type="number" step="0.01" size="20" placeholder="المتوسط" [(ngModel)]="Obj.Range" readonly/> 
+        
+      -->
+        </div>
+        <div *ngIf="Step2==2">
+
+      <h3>قياس الإبتكارية </h3>
+      <p>
+          <input type="number" step="0.01" size="20" placeholder="{{Obj.Ebtqars[i].label}}" *ngFor="let item of Obj.Ebtqars;let i =index" 
+          [(ngModel)]="Obj.Ebtqars[i].value" (change)="Change()"/> <button (click)="Obj.Ebtqars.push({'label':'اخري',value:''})">+</button>
+          <!--<br /><input type="number" step="0.01" size="20" placeholder="المجموع" [(ngModel)]="Obj.EbtqarsTotal" readonly/>
+          -->
+        </p>
+        </div>
+      <div *ngIf="Step2==3">
+          <h3>شاشة قياس الفعالية</h3>
+        <div *ngFor="let item1 of Obj.Engaz;let ii=index">
+          <h3>{{item1.label}}</h3>
+          <label *ngIf="ii==0">الفعلي</label>
+         <!-- <label *ngIf="ii==0"></label>-->
+          <label *ngIf="ii==0">المستهدف</label>
+          <label *ngIf="ii==0">الوزن النسبي</label>
+          <p  >
+              <input type="number" step="0.01" size="20" placeholder="الفعلي" [(ngModel)]="Obj.Engaz[ii][2]"  (change)="Change()"/>  
+              <input type="number" step="0.01" size="20" placeholder="المستهدف" [(ngModel)]="Obj.Engaz[ii][1]" (change)="Change()" /> 
+              <!--<input type="number" step="0.01" size="20" placeholder="النسبة" [(ngModel)]="Obj.Engaz[ii][3]" readonly/>-->
+              <input type="number" step="0.01" size="20" placeholder="الأهمية" [(ngModel)]="Obj.Engaz[ii][4]" />
+              <!--<input type="number" step="0.01" size="20" placeholder="نسبة في الاهمية " [(ngModel)]="Obj.Engaz[ii][5]" readonly/>      -->      
+            </p>
+          </div>
+      </div>
+      <div *ngIf="Step2==4">
+
+
+          <h3>توقيت القرارات الإستراتيجية</h3>
+          <p>
+              <label>ق الوقت المناسب</label>
+              <label>ج القرارات الإستراتيجية</label>
+            <!--<label>المعدل</label>-->
+          </p>
+          <p>
+              <input type="number" step="0.01" size="20" placeholder="ق  في الوقت المناسب" [(ngModel)]="Obj.StrategeCount" /> 
+              <input type="number" step="0.01" size="20" placeholder="ج القرارات الإستراتيجية " [(ngModel)]="Obj.StrategeTotal"  (change)="Change()"/>  
+              <!--<input type="number" step="0.01" size="20" placeholder="المعدل" [(ngModel)]="Obj.StrategeSpeed" readonly/>-->
+            </p>
+            <hr/>
+            <h3 style="text-align:center">مقياس موحد للكفاءات الإدارية</h3>
+            <p>
+
+          <label>الخاصية</label>
+          <label>الوزن النسبي</label>
+            </p>
+        <div *ngFor="let item1 of Obj.Kafaa;let ii=index">
+          <p  >
+              <label>{{item1.label}}</label>
+
+              <!--<input type="number" step="0.01" size="20" placeholder="النسبة" [(ngModel)]="Obj[item1.key]" (change)="Change()" /> 
+              <input type="number" step="0.01" size="20" placeholder="نسبة في الاهمية " [(ngModel)]="Obj.Kafaa[ii].result" readonly/>  -->          
+              <input type="number" step="0.01" size="20" placeholder="الاهمية" [(ngModel)]="Obj.Kafaa[ii].rate"  (change)="Change()"/>  
+            </p>
+        </div>
+        <!--
+        <p>
+          <label>الكفاءات الإدارية</label>
+          <input type="number" step="0.01" size="20" placeholder="نسبة في الاهمية " [(ngModel)]="Obj.KafaaRate" readonly/>            
+        </p>-->
+        </div>
+        </div>
+        <div *ngIf="Step==3">
+            
+        <h3>شاشة قياس المرونة الاستراتيجية</h3>
+        <label class="X2">المرونة الإستراتيجية</label>
+        <label>معدل</label>
+        <p>
+          <label class="X2">التأثير المتبادل للموارد والكفاءات</label>
+          <input type="number" step="0.01" size="20" placeholder="المرونة" [(ngModel)]="Obj.Final1"/>
+          </p>
+          <p>
+            <label class="X2">تأثير الموارد الإستراتيجية في المرونة</label>
+          <!--<input type="number" step="0.01" size="20"  [(ngModel)]="Obj.EgmaliRange" readonly/>    -->        
+          <input type="number" step="0.01" size="20"  [(ngModel)]="Obj.Final2" /> 
+          </p>
+          <p>
+            <label class="X2">تأثير الكفاءات الإدارية في المرونة</label>     
+          <!--<input type="number" step="0.01" size="20"  [(ngModel)]="Obj.KafaaRate" readonly/>   -->
+          <input type="number" step="0.01" size="20"  [(ngModel)]="Obj.Final3" />     
+          <!--<input type="number" step="0.01" size="20" placeholder="المرونة" [(ngModel)]="Obj.Final" readonly/>    -->        
+        </p>
+        </div>
+        <div *ngIf="Step==4">
+            
+        <h3>شاشة النتائج</h3>
+        <p>
+          <label>الموارد الاستراتيجية</label>
+          <label>{{Obj.EgmaliRange}}</label>
+          <label class="yellow" *ngIf="Obj.EgmaliRange>0 && Obj.EgmaliRange<=0.3">week</label>
+          <label class="chartreuse" *ngIf="Obj.EgmaliRange>0.3 && Obj.EgmaliRange<=0.7">normal</label>
+          <label class="green" *ngIf="Obj.EgmaliRange>0.7">strong</label>
+        </p>
+        <p>
+            <label>خبرة الكفاءات بالمنشأة </label>
+            <label>{{Obj.DaragaKhebra}}</label>
+            <label class="yellow" *ngIf="Obj.DaragaKhebra>0 && Obj.DaragaKhebra<=0.3">week</label>
+            <label class="chartreuse" *ngIf="Obj.DaragaKhebra>0.3 && Obj.DaragaKhebra<=0.7">normal</label>
+            <label class="green" *ngIf="Obj.DaragaKhebra>0.7">strong</label>
+        </p>
+        <p>
+          <label>درجة الإبتكار</label>
+          <label>{{Obj.EbtqarsRate}}</label>
+          <label class="yellow" *ngIf="Obj.EbtqarsRate>0 && Obj.EbtqarsRate<=0.3">week</label>
+          <label class="chartreuse" *ngIf="Obj.EbtqarsRate>0.3 && Obj.EbtqarsRate<=0.7">normal</label>
+          <label class="green" *ngIf="Obj.EbtqarsRate>0.7">strong</label>
+        </p> 
+        <p>
+          <label>مقدار الفعالية</label>
+          <label>{{Obj.EngaxRate}}</label>       
+          <label class="yellow" *ngIf="Obj.EngaxRate>0 && Obj.EngaxRate<=0.3">week</label>
+          <label class="chartreuse" *ngIf="Obj.EngaxRate>0.3 && Obj.EngaxRate<=0.7">normal</label>
+          <label class="green" *ngIf="Obj.EngaxRate>0.7">strong</label>     
+        </p>
+        <p>
+          <label>وقتية القرار</label>
+          <label>{{Obj.StrategeSpeed}}</label>       
+          <label class="yellow" *ngIf="Obj.StrategeSpeed>0 && Obj.StrategeSpeed<=0.3">week</label>
+          <label class="chartreuse" *ngIf="Obj.StrategeSpeed>0.3 && Obj.StrategeSpeed<=0.7">normal</label>
+          <label class="green" *ngIf="Obj.StrategeSpeed>0.7">strong</label>     
+        </p>
+        <p>
+          <label>الكفاءات الإدارية</label>
+          <label>{{Obj.KafaaRate}}</label>
+          <label class="yellow" *ngIf="Obj.KafaaRate>0 && Obj.KafaaRate<=0.3">week</label>
+          <label class="chartreuse" *ngIf="Obj.KafaaRate>0.3 && Obj.KafaaRate<=0.7">normal</label>
+          <label class="green" *ngIf="Obj.KafaaRate>0.7">strong</label>
+        </p>
+        <p>
+          <label>المرونة الاستراتيجية</label>
+          <label>{{Obj.Final}}</label>
+          <label class="yellow" *ngIf="Obj.Final>0 && Obj.Final<=0.3">week</label>
+          <label class="chartreuse" *ngIf="Obj.Final>0.3 && Obj.Final<=0.6">normal</label>
+          <label class="green" *ngIf="Obj.Final>0.6 && Obj.Final<=0.95">strong</label>
+          <label class="red" *ngIf="Obj.Final>0.95">danger</label>
+        </p>
+        <textarea cols="100" rows="10" [(ngModel)]="Obj.Text"></textarea>
+        </div>
+  </div>
