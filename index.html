@@ -91,7 +91,7 @@
     .login-box button:hover { background: #444; }
 
     .panel {
-      width: 780px;
+      width: 880px;
       max-width: 96%;
       margin: 40px auto 20px;
       background: rgba(255, 255, 255, 0.95);
@@ -109,21 +109,20 @@
 
     ul li {
       display: inline-block;
-      min-width: 140px;
-      padding: 10px 12px;
+      min-width: 155px;
+      padding: 10px 14px;
       margin: 4px;
       background: #111;
       color: #fff;
       cursor: pointer;
       border-radius: 5px;
       font-size: 14px;
-      transition: 0.2s;
+      font-weight: bold;
     }
 
     ul li:hover, ul li.active, .ul2 li.active2 {
       background: greenyellow;
       color: #000;
-      font-weight: bold;
     }
 
     .row {
@@ -335,6 +334,7 @@
   var lang = 'ar';
   var currentStep = 1;
   var currentStep2 = 1;
+  var bgCache = {};
 
   var t = {
     ar: {
@@ -410,9 +410,19 @@
 
   function setBg(elId, fileName) {
     var el = document.getElementById(elId);
+    if (bgCache[fileName]) {
+      el.style.backgroundImage = "url('" + bgCache[fileName] + "')";
+      return;
+    }
     var img = new Image();
-    img.onload = function() { el.style.backgroundImage = "url('assets/" + fileName + "')"; };
-    img.onerror = function() { el.style.backgroundImage = "url('" + fileName + "')"; };
+    img.onload = function() {
+      bgCache[fileName] = "assets/" + fileName;
+      el.style.backgroundImage = "url('" + bgCache[fileName] + "')";
+    };
+    img.onerror = function() {
+      bgCache[fileName] = fileName;
+      el.style.backgroundImage = "url('" + bgCache[fileName] + "')";
+    };
     img.src = "assets/" + fileName;
   }
 
